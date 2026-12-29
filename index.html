@@ -85,6 +85,43 @@
   body.phone #panel { top:8px; left:8px; width:auto; max-width:calc(100vw - 106px); max-height:calc(100vh - 70px); max-height:calc(100dvh - 70px); padding:10px 12px; font-size:13px; }
   body.phone #panel .head { top:-10px; margin:-10px -12px 0; padding:10px 12px 4px; }
   body.phone #toggle { width:40px; height:36px; font-size:18px; }
+  /* --- Корпуса и окно рендера --- */
+  .bld { padding:6px; margin:0 -6px; border-radius:8px; cursor:pointer; display:grid; grid-template-columns:28px 1fr auto; gap:0 8px; align-items:center; font-size:13px; }
+  .bld:hover { background:#eef4f8; } .bld.sel { background:#fff3b0; }
+  .bld b { font-size:14px; } .bld small { color:#555; font-size:11.5px; line-height:1.3; display:block; }
+  .bld button, #tag button { border:0; background:#1f5f8b; color:#fff; border-radius:8px; padding:7px 11px; font-size:12.5px; cursor:pointer; }
+  #tag { position:absolute; left:0; top:0; z-index:1; display:none; align-items:center; gap:8px; background:#fff; border-radius:10px; padding:6px 8px 6px 11px; font-size:13px; box-shadow:0 3px 12px rgba(0,0,0,.35); white-space:nowrap; }
+  #tag:after { content:''; position:absolute; left:50%; bottom:-6px; width:12px; height:12px; margin-left:-6px; background:#fff; transform:rotate(45deg); }
+  #stage { position:fixed; inset:0; z-index:5; display:none; background:#16222c; color:#fff; padding:12px; box-sizing:border-box; gap:12px;
+    grid-template-columns:minmax(0,1fr) 300px; grid-template-rows:auto minmax(0,1fr) auto; grid-template-areas:'head head' 'pic side' 'thumbs side'; }
+  body.view #stage { display:grid; }
+  body.view #panel, body.view #joy, body.view #mbar { display:none !important; }
+  #map { transition:left .45s ease, top .45s ease, width .45s ease, height .45s ease; }
+  body.view #map { z-index:6; border-radius:12px; overflow:hidden; box-shadow:0 0 0 2px #ffd400; }
+  body.view #tag button, body.view #map .maplibregl-ctrl-bottom-right .maplibregl-ctrl-scale { display:none; }
+  body.view #tag { padding:3px 8px; font-size:12px; font-weight:600; }
+  #sHead { grid-area:head; display:flex; gap:6px; align-items:center; min-width:0; }
+  #chips { display:flex; gap:6px; overflow-x:auto; flex:1; min-width:0; }
+  #chips button { flex:none; border:0; border-radius:8px; background:#2b3d4b; color:#fff; font-size:13px; padding:9px 13px; cursor:pointer; }
+  #chips button.on { background:#ffd400; color:#222; font-weight:600; }
+  #sClose { flex:none; border:0; border-radius:8px; background:#fff; color:#222; font-size:13px; font-weight:600; padding:9px 13px; cursor:pointer; }
+  #pic { grid-area:pic; position:relative; min-height:0; border-radius:12px; overflow:hidden; background:#0e171e; }
+  #pic img { width:100%; height:100%; object-fit:contain; display:block; cursor:zoom-in; }
+  #pic .nav { position:absolute; top:50%; width:44px; height:44px; margin-top:-22px; border:0; border-radius:50%; background:rgba(255,255,255,.88); color:#222; font-size:22px; cursor:pointer; }
+  #cap { position:absolute; left:10px; bottom:10px; right:10px; font-size:12.5px; line-height:1.35; pointer-events:none; }
+  #cap span { display:inline-block; background:rgba(0,0,0,.66); border-radius:8px; padding:5px 9px; }
+  #side { grid-area:side; min-height:0; display:flex; flex-direction:column; gap:10px; overflow:auto; }
+  #mini { height:225px; flex:none; border-radius:12px; }
+  #info h2 { font-size:18px; margin:0 0 2px; } #info p { margin:0 0 8px; color:#c3d0da; font-size:13px; line-height:1.4; }
+  #info div { display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px solid #33454f; font-size:13px; } #info div span { color:#c3d0da; } #info div b { text-align:right; }
+  #thumbs { grid-area:thumbs; display:flex; gap:8px; overflow-x:auto; }
+  #thumbs img { height:58px; border-radius:7px; cursor:pointer; opacity:.65; border:2px solid transparent; } #thumbs img.on { opacity:1; border-color:#ffd400; }
+  body.phone #stage { padding:8px; gap:8px; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto auto minmax(0,1fr); grid-template-areas:'head' 'mini' 'pic' 'thumbs' 'side'; }
+  body.phone #side { display:contents; } body.phone #mini { grid-area:mini; height:24vh; } body.phone #info { grid-area:side; overflow:auto; min-height:0; }
+  body.phone #pic { aspect-ratio:16/9; max-height:42vh; } body.phone #thumbs img { height:44px; }
+  @media (max-height:500px) and (pointer:coarse) { body.phone #stage { grid-template-columns:minmax(0,1fr) 34vw; grid-template-rows:auto minmax(0,1fr); grid-template-areas:'head head' 'pic mini'; }
+    body.phone #mini { height:100%; } body.phone #pic { aspect-ratio:auto; max-height:none; } body.phone #info, body.phone #thumbs { display:none; } }
+  #zoom { position:fixed; inset:0; z-index:9; background:#000; display:none; cursor:zoom-out; } #zoom img { width:100%; height:100%; object-fit:contain; }
   #toast { position:fixed; left:50%; bottom:34px; transform:translateX(-50%); z-index:10; background:rgba(30,30,30,.88); color:#fff;
     padding:8px 14px; border-radius:10px; font-size:13px; max-width:86vw; text-align:center; opacity:0; transition:opacity .3s; pointer-events:none; }
   #toast.on { opacity:1; }
@@ -101,6 +138,9 @@
   <div class="sub">Вагаршапат · карта проекта</div>
   <div class="addr">ՀՀ, Արմավիրի մարզ, ք. Էջմիածին, Զվարթնոց համ.<br>РА, Армавирская обл., г. Эчмиадзин, Звартноц<br>у Маргарского шоссе (М-3)</div>
   <div class="body">
+    <div class="sec">Корпуса</div>
+    <div id="blds"></div>
+    <div class="btns" id="grps" style="margin-top:6px"></div>
     <div class="sec">Участки</div>
     <div id="plots"></div>
     <div class="sec">Слои</div>
@@ -154,6 +194,13 @@
   <button id="mNorth" title="Север вверх"><span>▲</span></button>
   <button id="mTilt" title="Вид сверху / 3D">2D</button>
 </div>
+<div id="stage">
+  <div id="sHead"><div id="chips"></div><button id="sClose">✕ К карте</button></div>
+  <div id="pic"><img alt=""><button class="nav" id="prev" style="left:10px" title="Предыдущий">‹</button><button class="nav" id="next" style="right:10px" title="Следующий">›</button><div id="cap"></div></div>
+  <div id="side"><div id="mini"></div><div id="info"></div></div>
+  <div id="thumbs"></div>
+</div>
+<div id="zoom"><img alt=""></div>
 <div id="toast"></div>
 <script>
 // короткие всплывающие сообщения
@@ -477,6 +524,127 @@ const kvLayer = {
   }
 };
 window.kvLoad = () => kvLayer.loadModel();
+
+// --- Корпуса: данные из базы проекта (vagarshapat_data.json, rev.11), контуры сняты с крыш модели (метры от KV_ORIGIN: восток, юг) ---
+const FL = '5 эт., башня 7 эт.';
+const BLD = [
+  { id:'К1', use:'Жильё, магазины и услуги', gba:'8 556', foot:'1 619', fl:FL, more:[['Квартиры','≈80'],['Жилая часть','6 937 м²'],['Магазины и услуги','1 369 м²']],
+    z:[[18.8,[[-77.6,-10.5],[-77.1,-5.5],[-50.6,16.5],[-45.6,16],[-40,9.1],[-40.4,4.1],[-57.3,-9.9],[-44.3,-25.7],[-34.3,-17.4],[-34.8,-22.4],[-29.1,-29.3],[-24.1,-29.8],[-43.7,-46],[-48.7,-45.5]]],[25.4,[[-34.8,-22.4],[-34.3,-17.4],[-27.4,-11.7],[-22.4,-12.2],[-16.8,-19.1],[-17.3,-24.1],[-24.1,-29.8],[-29.1,-29.3]]]] },
+  { id:'К2', use:'Жильё, магазины и услуги', gba:'6 045', foot:'1 117', fl:FL, more:[['Квартиры','≈57'],['Жилая часть','4 928 м²'],['Магазины и услуги','947 м²']],
+    z:[[18.8,[[-32.1,31.8],[-17.7,43.7],[-12.7,43.3],[16.1,8.2],[15.7,3.2],[8.1,-3],[8.6,1.9],[2.9,8.8],[-2,9.3],[-4.1,7.6],[-17.1,23.5],[-22,19.4],[-26.8,19.9],[-32.5,26.8]]],[25.4,[[-9.4,-1.4],[-8.9,3.6],[-2,9.3],[2.9,8.8],[8.6,1.9],[8.1,-3],[1.3,-8.7],[-3.7,-8.3]]]] },
+  { id:'К3', use:'Жильё, детский сад, школа 1–4 кл.', gba:'8 269', foot:'1 561', fl:FL, more:[['Квартиры','≈72'],['Жилая часть','6 248 м²'],['Детский сад','600 м²'],['Школа','1 181 м²']],
+    z:[[18.8,[[-22.7,-74],[-34.1,-65.1],[-34.1,-60.1],[-13.3,-42.9],[-13.8,-47.9],[-8.1,-54.8],[-3.2,-55.2],[-11.3,-62],[16.1,-77.1],[17.5,-74.1],[22.2,-72.4],[30.2,-76.3],[31.9,-81],[24.8,-96.1],[20,-97.6]]],[25.4,[[-13.3,-42.9],[-6.5,-37.2],[-1.5,-37.7],[4.2,-44.6],[3.7,-49.6],[-3.2,-55.2],[-8.1,-54.8],[-13.8,-47.9]]]] },
+  { id:'К4', use:'Жильё, ресторан и услуги', gba:'5 857', foot:'1 079', fl:FL, more:[['Квартиры','≈55'],['Жилая часть','4 778 м²'],['Ресторан и услуги','919 м²']],
+    z:[[18.8,[[23.9,-16.6],[18.9,-16.2],[27.3,-9.2],[32.3,-8.9],[55.4,-23.6],[56.8,-28.4],[44.8,-53.9],[40.1,-55.5],[32,-51.7],[30.3,-47],[37.8,-31.3],[30.9,-27],[29.1,-28.5],[29.6,-23.5]]],[25.4,[[17.2,-33.7],[11.6,-26.8],[12.1,-21.9],[18.9,-16.2],[23.9,-16.6],[29.6,-23.5],[29.1,-28.5],[22.2,-34.2]]]] },
+  { id:'Л1', use:'Поликлиника, аптека, офисы', gba:'2 955', foot:'591', fl:'5 эт.', more:[['Поликлиника','1 102 м²'],['Аптека','80 м²'],['Офисы','1 773 м²']],
+    z:[[18.8,[[13.8,41.3],[8.9,41.7],[-0.6,53.3],[-0.2,58.3],[15.9,71.6],[20.9,71.1],[30.4,59.6],[29.9,54.6]]]] },
+  { id:'Л2', use:'Гостиница', gba:'5 570', foot:'925', fl:'уточняется', more:[['Номера','75']],
+    z:[[18.8,[[44.6,66.8],[39.6,67.2],[30.1,78.8],[30.6,83.8],[44.2,95],[58.2,78]]],[26,[[44.2,95],[58.2,78],[72.4,89.8],[72.9,94.8],[63.4,106.3],[58.4,106.8]]]] }
+];
+// рендеры: файл в renders/, подпись, к каким корпусам и разделам относится
+const PICS = [
+  { f:'k1', t:'К1, променад и въезд в паркинг', b:['К1'] },
+  { f:'k2', t:'К2 справа, К1 слева', b:['К2'] },
+  { f:'k3', t:'К3 слева, К1 справа', b:['К3'] },
+  { f:'k4', t:'К4 слева, К3 справа', b:['К4'] },
+  { f:'l1', t:'Л1, фасад с виноградной лозой', b:['Л1'] },
+  { f:'l2-den', t:'Л2, гостиница, день', b:['Л2'] },
+  { f:'l2-vecher', t:'Л2, гостиница, вечер', b:['Л2'] },
+  { f:'obshchiy', t:'Общий вид комплекса', b:['Общий вид'] },
+  { f:'bulvar', t:'Бульвар', b:['Бульвар'] },
+  { f:'parking', t:'Въезд в подземный паркинг', b:['Паркинг'] }
+];
+const GROUPS = ['Общий вид','Бульвар','Паркинг'];
+const $ = id => document.getElementById(id), stage = $('stage'), mapEl = $('map');
+const bld = id => BLD.find(b => b.id === id);
+const picsOf = id => { const own = PICS.filter(p => p.b.includes(id)); return own.length ? own : PICS.filter(p => p.b.includes('Общий вид')); };
+
+// зоны нажатия и подсветка: призмы поверх корпусов
+const hot = new THREE.Group(); let hotMeshes = [], cur = null, view = null, picI = 0;
+const hMat = new THREE.MeshBasicMaterial({ color:0xffd400, transparent:true, opacity:0.5, depthWrite:false, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-4 });
+const lMat = new THREE.LineBasicMaterial({ color:0xffffff });
+BLD.forEach(b => { b.g = new THREE.Group(); b.g.visible = false; let n = 0, sx = 0, sy = 0; b.top = 0;
+  b.z.forEach(([h, c]) => { const sh = new THREE.Shape(c.map(p => new THREE.Vector2(p[0], -p[1])));
+    const geo = new THREE.ExtrudeGeometry(sh, { depth:h, bevelEnabled:false }); geo.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(geo, hMat); m.userData.id = b.id; m.renderOrder = 8; b.g.add(m); hotMeshes.push(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), lMat); e.renderOrder = 9; b.g.add(e);
+    c.forEach(p => { sx += p[0]; sy += p[1]; n++; }); b.top = Math.max(b.top, h); });
+  b.c = [sx / n, sy / n]; hot.add(b.g); });
+hot.updateMatrixWorld(true);
+const add0 = kvLayer.onAdd; kvLayer.onAdd = function (m, gl) { add0.call(this, m, gl); this.scene.add(hot); };
+
+// табличка с названием над корпусом
+const tag = document.createElement('div'); tag.id = 'tag'; mapEl.appendChild(tag);
+const render0 = kvLayer.render; kvLayer.render = function (gl, args) { render0.call(this, gl, args); placeTag(); };
+function placeTag() {
+  const b = cur && bld(cur); if (!b || !kvLayer.camera || !$('chk3d').checked) { tag.style.display = 'none'; return; }
+  const v = new THREE.Vector3(b.c[0], b.top + 1, b.c[1]).applyMatrix4(kvLayer.camera.projectionMatrix);
+  tag.style.display = Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && v.z < 1 ? 'flex' : 'none';
+  tag.style.transform = 'translate(' + (v.x + 1) / 2 * mapEl.clientWidth + 'px,' + ((1 - v.y) / 2 * mapEl.clientHeight - 8) + 'px) translate(-50%,-100%)';
+}
+function pick(pt) {
+  if (!kvLayer.camera || !$('chk3d').checked) return null;
+  const inv = kvLayer.camera.projectionMatrix.clone().invert(), x = pt.x / mapEl.clientWidth * 2 - 1, y = 1 - pt.y / mapEl.clientHeight * 2;
+  const a = new THREE.Vector3(x, y, -1).applyMatrix4(inv), b = new THREE.Vector3(x, y, 1).applyMatrix4(inv);
+  const hit = new THREE.Raycaster(a, b.sub(a).normalize()).intersectObjects(hotMeshes, false)[0];
+  return hit ? hit.object.userData.id : null;
+}
+function select(id, fly) {
+  cur = id; BLD.forEach(b => b.g.visible = b.id === id);
+  document.querySelectorAll('.bld').forEach(r => r.classList.toggle('sel', r.dataset.b === id));
+  tag.innerHTML = id ? '<span><b>' + id + '</b>' + (view ? '' : ' · ' + bld(id).gba + ' м²') + '</span><button>Вид</button>' : '';
+  if (id) { tag.querySelector('button').onclick = e => { e.stopPropagation(); openView(id); };
+    if (!$('chk3d').checked) { $('chk3d').checked = true; applyLayers(); }
+    if (fly) flyB(id); }
+  map.triggerRepaint(); placeTag();
+}
+const flyB = id => map.flyTo({ center:offset(offset(KV_ORIGIN, 90, bld(id).c[0]), 180, bld(id).c[1]), zoom:view ? 16.1 : 17.6, pitch:55, duration:900, essential:true });
+
+// окно рендера: карта уменьшается в угол, картинка занимает основное место
+function fitMap() {
+  if (!view) { mapEl.style.cssText = ''; return; }
+  const q = $('mini').getBoundingClientRect(); mapEl.style.cssText = 'position:fixed;right:auto;bottom:auto;left:' + q.left + 'px;top:' + q.top + 'px;width:' + q.width + 'px;height:' + q.height + 'px';
+}
+function openView(id) {
+  const first = !view;
+  if (first) { mapEl.style.transition = ''; const r = mapEl.getBoundingClientRect(); mapEl.style.cssText = 'position:fixed;right:auto;bottom:auto;left:0;top:0;width:' + r.width + 'px;height:' + r.height + 'px'; mapEl.getBoundingClientRect(); }
+  view = id; picI = 0; document.body.classList.add('view'); const b = bld(id);
+  if (!$('chk3d').checked) { $('chk3d').checked = true; applyLayers(); }
+  $('chips').innerHTML = [...BLD.map(x => x.id), ...GROUPS].map(x => '<button data-v="' + x + '"' + (x === id ? ' class="on"' : '') + '>' + x + '</button>').join('');
+  $('chips').querySelectorAll('button').forEach(x => x.onclick = () => openView(x.dataset.v));
+  const on = $('chips').querySelector('.on'); $('chips').scrollLeft = on.offsetLeft - $('chips').offsetLeft - 40;
+  $('info').innerHTML = b ? '<h2>Корпус ' + b.id + '</h2><p>' + b.use + '</p>' + [['Общая площадь (GBA)', b.gba + ' м²'], ['Пятно застройки', b.foot + ' м²'], ['Этажность', b.fl], ...b.more].map(x => '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('')
+    : '<h2>' + id + '</h2><p>Нажмите на корпус на макете, чтобы увидеть его параметры.</p>';
+  showPic(); fitMap(); select(b ? id : null);
+  document.querySelectorAll('#map .maplibregl-compact-show').forEach(x => { x.classList.remove('maplibregl-compact-show'); x.removeAttribute('open'); });
+  afterSize(first, () => b ? flyB(id) : map.flyTo({ ...HOME, zoom:15.7, duration:900, essential:true }));
+}
+// камеру наводим, когда карта закончила менять размер: смена размера обрывает полёт
+let sizeT = null, sizeEnd = 0;
+function afterSize(wait, fly) { clearTimeout(sizeT); if (wait) sizeEnd = performance.now() + 520;
+  sizeT = setTimeout(() => { fitMap(); mapEl.style.transition = 'none'; mapEl.getBoundingClientRect(); map.resize(); setTimeout(fly, 60); }, Math.max(0, sizeEnd - performance.now())); }
+function closeView() { if (!view) return; view = null; $('zoom').style.display = 'none'; document.body.classList.remove('view'); mapEl.style.transition = '';
+  mapEl.style.left = mapEl.style.top = '0px'; mapEl.style.width = innerWidth + 'px'; mapEl.style.height = innerHeight + 'px';
+  select(cur); afterSize(true, () => cur ? flyB(cur) : map.flyTo({ ...HOME, duration:900, essential:true })); }
+function showPic() {
+  const L = picsOf(view), p = L[picI = (picI + L.length) % L.length], own = p.b.includes(view), im = $('pic').querySelector('img');
+  im.src = 'renders/' + p.f + '.jpg'; im.alt = p.t;
+  $('cap').innerHTML = '<span>' + (own ? p.t : 'Общий вид комплекса. Отдельный рендер ' + view + ' пока не выбран') + ' · визуализация, не фото</span>';
+  $('prev').style.display = $('next').style.display = $('thumbs').style.display = L.length > 1 ? '' : 'none';
+  $('thumbs').innerHTML = L.map((x, i) => '<img src="renders/' + x.f + '-s.jpg" alt="' + x.t + '"' + (i === picI ? ' class="on"' : '') + '>').join('');
+  $('thumbs').querySelectorAll('img').forEach((x, i) => x.onclick = () => { picI = i; showPic(); });
+}
+$('prev').onclick = () => { picI--; showPic(); }; $('next').onclick = () => { picI++; showPic(); }; $('sClose').onclick = closeView;
+$('pic').querySelector('img').onclick = e => { $('zoom').querySelector('img').src = e.target.src; $('zoom').style.display = 'block'; };
+$('zoom').onclick = () => $('zoom').style.display = 'none';
+addEventListener('keydown', e => { if (!view) return; const z = $('zoom').style.display === 'block';
+  if (e.key === 'Escape') z ? $('zoom').onclick() : closeView(); else if (!z && e.key === 'ArrowLeft') $('prev').onclick(); else if (!z && e.key === 'ArrowRight') $('next').onclick(); });
+addEventListener('resize', () => { if (view) afterSize(false, () => { map.resize(); bld(view) && flyB(view); }); });
+$('blds').innerHTML = BLD.map(b => '<div class="bld" data-b="' + b.id + '"><b>' + b.id + '</b><span>' + b.gba + ' м²<small>' + (b.fl === 'уточняется' ? 'этажность уточняется' : b.fl) + '</small><small>' + b.use + '</small></span><button>Вид</button></div>').join('');
+document.querySelectorAll('.bld').forEach(r => { r.onclick = () => select(cur === r.dataset.b ? null : r.dataset.b, true); r.querySelector('button').onclick = e => { e.stopPropagation(); openView(r.dataset.b); }; });
+$('grps').innerHTML = GROUPS.map(g => '<button>' + g + '</button>').join(''); $('grps').querySelectorAll('button').forEach((x, i) => x.onclick = () => openView(GROUPS[i]));
+map.on('click', e => { const id = pick(e.point); if (view) { id ? (id !== view && openView(id)) : closeView(); } else select(id); });
+map.on('mousemove', e => { map.getCanvas().style.cursor = pick(e.point) ? 'pointer' : ''; });
 const add3d = () => { if (!map.getLayer('kvartal3d')) map.addLayer(kvLayer, 'plot-line');
   applyLayers(); };
 if (map.loaded() && map.getLayer('plot-line')) add3d(); else map.on('load', add3d);
@@ -556,7 +724,7 @@ document.getElementById('chk3d').addEventListener('change', e => { if (!e.target
 sunTime.oninput = () => { if (sunState === 'run') pauseSun(); sunShow(+sunTime.value); };
 
 // Приложение: иконка на компьютере / телефоне и «Поделиться» ссылкой
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (location.hostname.endsWith('github.io') && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 (() => {
   const URL0 = 'https://grigorysaak.github.io/vagharshapat-map/';
   const inst = document.getElementById('appInstall'), shr = document.getElementById('appShare'), hint = document.getElementById('appHint');
